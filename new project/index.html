@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<div id="formPage" class="page active">
+<h2>Birthday Wishes</h2>
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="wishesBy" placeholder="Wishes By">
+<input type="date" id="dob">
+<button onclick="submitForm()">Generate Link</button>
+<div id="generatedLink"></div>
+</div>
+
+<div id="proposalPage" class="page">
+<h2 id="birthdayHeading"></h2>
+<p>Will u marry me babe?</p>
+<div class="btn-group">
+<button onclick="yesClicked()">Yes</button>
+<button id="noBtn">No</button>
+</div>
+</div>
+
+<div id="successPage" class="page">
+<div class="success-content">
+<p id="wishesByText"></p>
+<p>Best decision ever 💖</p>
+<img src="https://i.imgur.com/4M7IWwP.png">
+<p>~ I Love You ❤️</p>
+</div>
+</div>
+
+</div>
+
+<!-- Firebase SDK -->
+<script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Wishes</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+
+button{
+    padding:8px 15px;
+    margin:5px;
+    cursor:pointer;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#noBtn{
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FORM PAGE -->
+<div id="formPage" class="page active">
+<h2>Birthday Wishes</h2>
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="wishesBy" placeholder="Wishes By">
+<input type="date" id="dob">
+<button onclick="submitForm()">Generate Link</button>
+<div id="generatedLink"></div>
+</div>
+
+<!-- PROPOSAL PAGE -->
+<div id="proposalPage" class="page">
+<h2 id="birthdayHeading"></h2>
+<p>Will u marry me babe?</p>
+<button onclick="yesClicked()">Yes</button>
+<button id="noBtn">No</button>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div id="successPage" class="page">
+<p id="wishesByText"></p>
+<p>Best decision ever 💖</p>
+<img src="https://i.imgur.com/4M7IWwP.png" width="150">
+<p>~ I Love You ❤️</p>
+</div>
+
+</div>
+
+<script>
+
+let noTexts = ["No","Don't do this to me","Please no","This could be a mistake","Think again"];
+let hoverCount = 0;
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function(){
+    hoverCount++;
+    noBtn.innerText = noTexts[hoverCount % noTexts.length];
+    noBtn.style.left = Math.random()*80 + "px";
+    noBtn.style.top = Math.random()*50 + "px";
+});
+
+function showPage(pageId){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+
+function submitForm(){
+    let name = document.getElementById("name").value;
+    let wishesBy = document.getElementById("wishesBy").value;
+    let dob = document.getElementById("dob").value;
+
+    if(!name || !wishesBy || !dob){
+        alert("Fill all fields!");
+        return;
+    }
+
+    let id = Date.now();
+    let data = {name,wishesBy,dob};
+    localStorage.setItem(id, JSON.stringify(data));
+
+    alert("Your data verified ✅");
+
+    let link = window.location.href.split("?")[0] + "?id=" + id;
+
+    document.getElementById("generatedLink").innerHTML =
+    `<p>Share this link:</p>
+     <a href="${link}" target="_blank">${link}</a><br><br>
+     <a href="https://wa.me/?text=${link}" target="_blank">WhatsApp</a> |
+     <a href="https://www.facebook.com/sharer/sharer.php?u=${link}" target="_blank">Facebook</a>`;
+
+    document.getElementById("name").value="";
+    document.getElementById("wishesBy").value="";
+    document.getElementById("dob").value="";
+}
+
+function yesClicked(){
+    showPage("successPage");
+}
+
+window.onload = function(){
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    if(id && localStorage.getItem(id)){
+        let data = JSON.parse(localStorage.getItem(id));
+        showPage("proposalPage");
+        document.getElementById("birthdayHeading").innerText =
+        "Happy Birthday " + data.name;
+        document.getElementById("wishesByText").innerText =
+        "Wishes By " + data.wishesBy;
+    }
+}
+
+</script>
+
+</body>
+</html>
